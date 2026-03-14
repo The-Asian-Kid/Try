@@ -1,0 +1,90 @@
+.calendar-widget {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.calendar-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #222;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.calendar-nav button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #888;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.calendar-nav button:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.cal-day-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #aaa;
+  padding: 4px 0 6px;
+}
+
+.cal-day {
+  font-size: 12px;
+  color: #333;
+  padding: 5px 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  margin: 0 auto;
+}
+
+.cal-day:hover {
+  background: #f0edff;
+}
+
+.cal-day.other-month {
+  color: #ccc;
+}
+
+.cal-day.today {
+  background: #6c5ce7;
+  color: #fff;
+  font-weight: 700;
+}
+
+.cal-day.today:hover {
+  background: #5a4bd1;
+}

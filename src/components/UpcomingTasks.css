@@ -1,0 +1,41 @@
+.upcoming-tasks {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  flex: 1;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-item {
+  padding: 12px 0;
+}
+
+.task-divider {
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.task-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.task-desc {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.task-due {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #888;
+}
