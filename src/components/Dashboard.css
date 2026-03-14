@@ -1,12 +1,8 @@
 .dashboard {
   display: flex;
   background: #fff;
-  border-radius: 20px;
+  min-height: 100vh;
   width: 100%;
-  max-width: 1200px;
-  min-height: 680px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
 .main-content {
@@ -15,30 +11,29 @@
   flex-direction: column;
   background: #f4f6fb;
   overflow: hidden;
+  min-width: 0;
 }
 
 .content-area {
   display: flex;
   flex: 1;
-  gap: 20px;
-  padding: 20px 24px 24px;
-  overflow: hidden;
+  gap: 24px;
+  padding: 24px 28px 28px;
+  overflow: auto;
 }
 
 .left-panel {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  overflow-y: auto;
+  gap: 22px;
   min-width: 0;
 }
 
 .right-panel {
-  width: 300px;
+  width: 320px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  overflow-y: auto;
+  gap: 20px;
 }

@@ -1,8 +1,15 @@
 .upcoming-tasks {
   background: #fff;
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: 18px;
+  padding: 20px;
   flex: 1;
+}
+
+.upcoming-tasks .section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 16px;
 }
 
 .tasks-list {
@@ -11,7 +18,7 @@
 }
 
 .task-item {
-  padding: 12px 0;
+  padding: 13px 0;
 }
 
 .task-divider {
@@ -21,15 +28,15 @@
 .task-title {
   font-size: 13px;
   font-weight: 700;
-  color: #222;
-  margin-bottom: 4px;
+  color: #111;
+  margin-bottom: 5px;
 }
 
 .task-desc {
-  font-size: 11px;
-  color: #888;
-  line-height: 1.5;
-  margin-bottom: 6px;
+  font-size: 12px;
+  color: #aaa;
+  line-height: 1.55;
+  margin-bottom: 7px;
 }
 
 .task-due {
@@ -37,5 +44,6 @@
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: #888;
+  color: #bbb;
+  font-weight: 500;
 }

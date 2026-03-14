@@ -1,67 +1,68 @@
 .sidebar {
-  width: 200px;
+  width: 220px;
   background: #fff;
   display: flex;
   flex-direction: column;
-  padding: 24px 0;
-  border-right: 1px solid #f0f0f0;
+  padding: 28px 0;
+  border-right: 1px solid #efefef;
   flex-shrink: 0;
+  min-height: 100vh;
 }
 
 .sidebar-logo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 0 20px 28px;
+  gap: 8px;
+  padding: 0 24px 28px;
   border-bottom: 1px solid #f0f0f0;
 }
 
-.logo-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .logo-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: #333;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222;
   text-align: center;
+  letter-spacing: -0.2px;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  padding: 20px 12px;
+  padding: 20px 14px;
   gap: 4px;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  gap: 13px;
+  padding: 11px 16px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background 0.2s;
-  color: #888;
+  transition: background 0.18s, color 0.18s;
+  color: #9a9ab0;
   font-size: 14px;
   font-weight: 500;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
 }
 
 .nav-item:hover {
-  background: #f5f0ff;
+  background: #f0edff;
   color: #6c5ce7;
 }
 
 .nav-item.active {
   background: #6c5ce7;
   color: #fff;
+  box-shadow: 0 4px 14px rgba(108, 92, 231, 0.35);
 }
 
 .nav-icon {
-  font-size: 16px;
-  width: 20px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }

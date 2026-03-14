@@ -1,7 +1,34 @@
 .my-courses {
   background: #fff;
-  border-radius: 16px;
-  padding: 20px;
+  border-radius: 18px;
+  padding: 22px 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.2px;
+}
+
+.view-all-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #6c5ce7;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-all-btn:hover {
+  text-decoration: underline;
 }
 
 .table-wrapper {
@@ -11,82 +38,85 @@
 .courses-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .courses-table thead th {
   text-align: left;
-  padding: 8px 12px;
-  color: #888;
+  padding: 8px 14px;
+  color: #aaa;
   font-weight: 600;
   font-size: 12px;
   border-bottom: 1px solid #f0f0f0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.courses-table tbody tr {
+.table-row-clickable {
+  cursor: pointer;
   border-bottom: 1px solid #f8f8f8;
   transition: background 0.15s;
 }
 
-.courses-table tbody tr:last-child {
+.table-row-clickable:last-child {
   border-bottom: none;
 }
 
-.courses-table tbody tr:hover {
+.table-row-clickable:hover {
   background: #fafafa;
 }
 
 .courses-table td {
-  padding: 12px 12px;
+  padding: 13px 14px;
   vertical-align: middle;
 }
 
 .course-name-cell {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 500;
-  color: #222;
+  gap: 12px;
+  font-weight: 600;
+  color: #111;
 }
 
 .course-icon-sm {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 17px;
   flex-shrink: 0;
 }
 
 .text-muted {
-  color: #888;
+  color: #aaa;
 }
 
 .progress-cell {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .mini-progress-bar {
-  width: 70px;
-  height: 6px;
+  width: 80px;
+  height: 7px;
   background: #f0f0f0;
-  border-radius: 3px;
+  border-radius: 4px;
   overflow: hidden;
 }
 
 .mini-progress-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: 4px;
   transition: width 0.4s ease;
 }
 
 .progress-text {
-  font-size: 12px;
-  color: #555;
-  font-weight: 600;
-  white-space: nowrap;
+  font-size: 13px;
+  color: #444;
+  font-weight: 700;
+  min-width: 34px;
 }
