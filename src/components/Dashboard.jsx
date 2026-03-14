@@ -18,6 +18,7 @@ export default function Dashboard() {
   const [activePage, setActivePage] = useState('Home')
   const [toast, setToast] = useState(null)
   const [showNotifications, setShowNotifications] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   function showToast(message, type = 'success') {
     setToast({ message, type })
@@ -27,6 +28,7 @@ export default function Dashboard() {
   function navigate(page) {
     setActivePage(page)
     setShowNotifications(false)
+    setSidebarOpen(false)
   }
 
   function renderMain() {
@@ -60,15 +62,28 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard">
-      <Sidebar activePage={activePage} onNavigate={navigate} />
+      {/* Mobile sidebar overlay */}
+      {sidebarOpen && (
+        <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />
+      )}
+
+      <Sidebar
+        activePage={activePage}
+        onNavigate={navigate}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
+
       <div className="main-content">
         <Header
           showNotifications={showNotifications}
           onToggleNotifications={() => setShowNotifications(v => !v)}
           onSettings={() => navigate('Settings')}
+          onMenuToggle={() => setSidebarOpen(v => !v)}
         />
         {renderMain()}
       </div>
+
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
     </div>
   )

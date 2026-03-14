@@ -8,7 +8,7 @@ const notifications = [
   { id: 4, text: 'You earned a new badge!', time: 'Yesterday', unread: false },
 ]
 
-export default function Header({ showNotifications, onToggleNotifications, onSettings }) {
+export default function Header({ showNotifications, onToggleNotifications, onSettings, onMenuToggle }) {
   const dropdownRef = useRef(null)
 
   useEffect(() => {
@@ -25,6 +25,15 @@ export default function Header({ showNotifications, onToggleNotifications, onSet
 
   return (
     <header className="dashboard-header">
+      {/* Hamburger — only visible on mobile/tablet */}
+      <button className="hamburger-btn" aria-label="Open menu" onClick={onMenuToggle}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
       <div className="header-actions">
         <button className="icon-btn settings-btn" aria-label="Settings" onClick={onSettings}>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

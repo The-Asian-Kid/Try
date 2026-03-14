@@ -3,6 +3,30 @@
   align-items: center;
   justify-content: flex-end;
   padding: 20px 28px 0;
+  gap: 12px;
+}
+
+/* Hamburger — hidden on desktop, shown on mobile */
+.hamburger-btn {
+  display: none;
+  background: #fff;
+  border: none;
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #444;
+  margin-right: auto;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  transition: background 0.15s;
+}
+
+.hamburger-btn:hover {
+  background: #f0edff;
+  color: #6c5ce7;
 }
 
 .header-actions {
@@ -22,6 +46,7 @@
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
   position: relative;
+  flex-shrink: 0;
 }
 
 .settings-btn {
@@ -119,13 +144,8 @@
   cursor: pointer;
 }
 
-.notif-item:hover {
-  background: #fafafa;
-}
-
-.notif-item.unread {
-  background: #fdfcff;
-}
+.notif-item:hover { background: #fafafa; }
+.notif-item.unread { background: #fdfcff; }
 
 .notif-dot {
   width: 8px;
@@ -136,13 +156,9 @@
   margin-top: 5px;
 }
 
-.notif-item.unread .notif-dot {
-  background: #6c5ce7;
-}
+.notif-item.unread .notif-dot { background: #6c5ce7; }
 
-.notif-body {
-  flex: 1;
-}
+.notif-body { flex: 1; }
 
 .notif-text {
   font-size: 13px;
@@ -169,9 +185,7 @@
   transition: background 0.15s;
 }
 
-.notif-footer:hover {
-  background: #f8f6ff;
-}
+.notif-footer:hover { background: #f8f6ff; }
 
 .avatar {
   width: 42px;
@@ -181,14 +195,46 @@
   cursor: pointer;
   border: 2px solid #e0e0e0;
   transition: border-color 0.2s;
+  flex-shrink: 0;
 }
 
-.avatar:hover {
-  border-color: #6c5ce7;
-}
+.avatar:hover { border-color: #6c5ce7; }
 
 .avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* ─── Tablet / Mobile ─── */
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 14px 16px 0;
+    justify-content: space-between;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .notifications-dropdown {
+    width: min(320px, calc(100vw - 32px));
+    right: -8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 12px 12px 0;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+  }
 }

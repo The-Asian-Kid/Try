@@ -51,33 +51,50 @@ const navItems = [
   },
 ]
 
-export default function Sidebar({ activePage, onNavigate }) {
+export default function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
   return (
-    <aside className="sidebar">
-      <div className="sidebar-logo">
-        <div className="logo-icon">
-          <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
-            <rect width="42" height="42" rx="12" fill="#ede9fe"/>
-            <path d="M12 26c0-5 4-9 9-9s9 4 9 9" stroke="#6c5ce7" strokeWidth="2.5" strokeLinecap="round"/>
-            <rect x="17" y="16" width="8" height="6" rx="2" fill="#6c5ce7"/>
-            <rect x="14" y="24" width="14" height="2.5" rx="1.2" fill="#6c5ce7"/>
-          </svg>
+    <>
+      {/* Desktop / tablet sidebar */}
+      <aside className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
+        <div className="sidebar-logo">
+          <div className="logo-icon">
+            <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+              <rect width="42" height="42" rx="12" fill="#ede9fe"/>
+              <path d="M12 26c0-5 4-9 9-9s9 4 9 9" stroke="#6c5ce7" strokeWidth="2.5" strokeLinecap="round"/>
+              <rect x="17" y="16" width="8" height="6" rx="2" fill="#6c5ce7"/>
+              <rect x="14" y="24" width="14" height="2.5" rx="1.2" fill="#6c5ce7"/>
+            </svg>
+          </div>
+          <span className="logo-text">Online Course</span>
         </div>
-        <span className="logo-text">Online Course</span>
-      </div>
 
-      <nav className="sidebar-nav">
+        <nav className="sidebar-nav">
+          {navItems.map((item) => (
+            <button
+              key={item.label}
+              className={`nav-item ${activePage === item.label ? 'active' : ''}`}
+              onClick={() => onNavigate(item.label)}
+            >
+              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-label">{item.label}</span>
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      {/* Mobile bottom tab bar */}
+      <nav className="bottom-tab-bar">
         {navItems.map((item) => (
           <button
             key={item.label}
-            className={`nav-item ${activePage === item.label ? 'active' : ''}`}
+            className={`bottom-tab ${activePage === item.label ? 'active' : ''}`}
             onClick={() => onNavigate(item.label)}
           >
-            <span className="nav-icon">{item.icon}</span>
-            <span className="nav-label">{item.label}</span>
+            <span className="bottom-tab-icon">{item.icon}</span>
+            <span className="bottom-tab-label">{item.label}</span>
           </button>
         ))}
       </nav>
-    </aside>
+    </>
   )
 }

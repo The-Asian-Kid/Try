@@ -74,14 +74,8 @@
   font-weight: 500;
 }
 
-.cal-day:hover {
-  background: #f0edff;
-  color: #6c5ce7;
-}
-
-.cal-day.other-month {
-  color: #ddd;
-}
+.cal-day:hover { background: #f0edff; color: #6c5ce7; }
+.cal-day.other-month { color: #ddd; }
 
 .cal-day.today {
   background: #6c5ce7;
@@ -90,6 +84,11 @@
   box-shadow: 0 2px 8px rgba(108, 92, 231, 0.4);
 }
 
-.cal-day.today:hover {
-  background: #5a4bd1;
+.cal-day.today:hover { background: #5a4bd1; }
+
+/* ─── Mobile ─── */
+@media (max-width: 480px) {
+  .calendar-widget {
+    padding: 16px;
+  }
 }

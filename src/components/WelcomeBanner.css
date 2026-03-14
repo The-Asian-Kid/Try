@@ -38,7 +38,7 @@
 }
 
 .welcome-title {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 800;
   color: #fff;
   margin-bottom: 6px;
@@ -86,7 +86,7 @@
   color: #6c5ce7;
   border: none;
   border-radius: 28px;
-  padding: 12px 28px;
+  padding: 12px 26px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -101,13 +101,50 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 
-.continue-btn:active {
-  transform: translateY(0);
-}
+.continue-btn:active { transform: translateY(0); }
 
 .welcome-illustration {
   z-index: 1;
   display: flex;
   align-items: flex-end;
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.18));
+}
+
+/* ─── Tablet ─── */
+@media (max-width: 900px) {
+  .welcome-illustration svg {
+    width: 110px;
+    height: 125px;
+  }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 600px) {
+  .welcome-banner {
+    padding: 24px 24px 28px;
+    min-height: auto;
+  }
+
+  .welcome-illustration {
+    display: none;
+  }
+
+  .welcome-title {
+    font-size: 20px;
+  }
+
+  .welcome-subtitle {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .progress-bar-container {
+    max-width: 100%;
+    margin-bottom: 18px;
+  }
+
+  .continue-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
 }

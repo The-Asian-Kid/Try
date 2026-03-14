@@ -25,20 +25,21 @@
   color: #6c5ce7;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.view-all-btn:hover {
-  text-decoration: underline;
-}
+.view-all-btn:hover { text-decoration: underline; }
 
 .table-wrapper {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .courses-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
+  min-width: 420px;
 }
 
 .courses-table thead th {
@@ -50,6 +51,7 @@
   border-bottom: 1px solid #f0f0f0;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .table-row-clickable {
@@ -58,17 +60,13 @@
   transition: background 0.15s;
 }
 
-.table-row-clickable:last-child {
-  border-bottom: none;
-}
-
-.table-row-clickable:hover {
-  background: #fafafa;
-}
+.table-row-clickable:last-child { border-bottom: none; }
+.table-row-clickable:hover { background: #fafafa; }
 
 .courses-table td {
   padding: 13px 14px;
   vertical-align: middle;
+  white-space: nowrap;
 }
 
 .course-name-cell {
@@ -90,9 +88,7 @@
   flex-shrink: 0;
 }
 
-.text-muted {
-  color: #aaa;
-}
+.text-muted { color: #aaa; }
 
 .progress-cell {
   display: flex;
@@ -119,4 +115,11 @@
   color: #444;
   font-weight: 700;
   min-width: 34px;
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 480px) {
+  .my-courses {
+    padding: 18px 16px;
+  }
 }

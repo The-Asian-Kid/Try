@@ -27,11 +27,17 @@ export default function ChatPage() {
   const [activeContact, setActiveContact] = useState(contacts[0])
   const [messages, setMessages] = useState(initialMessages)
   const [input, setInput] = useState('')
+  const [showChat, setShowChat] = useState(false) // mobile: false = show contacts
   const bottomRef = useRef(null)
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, activeContact])
+
+  function selectContact(c) {
+    setActiveContact(c)
+    setShowChat(true)
+  }
 
   function sendMessage() {
     const text = input.trim()
@@ -55,8 +61,9 @@ export default function ChatPage() {
 
   return (
     <div className="page-content chat-page">
-      <div className="chat-layout">
-        <div className="contacts-panel">
+      <div className="chat-layout" style={{ position: 'relative' }}>
+        {/* Contacts panel */}
+        <div className={`contacts-panel ${showChat ? 'hidden' : ''}`}>
           <div className="contacts-header">
             <h2 className="page-title">Messages</h2>
           </div>
@@ -65,7 +72,7 @@ export default function ChatPage() {
               <div
                 key={c.id}
                 className={`contact-item ${activeContact.id === c.id ? 'active' : ''}`}
-                onClick={() => setActiveContact(c)}
+                onClick={() => selectContact(c)}
               >
                 <div className="contact-avatar-wrap">
                   <img src={c.avatar} alt={c.name} className="contact-avatar" />
@@ -80,8 +87,14 @@ export default function ChatPage() {
           </div>
         </div>
 
+        {/* Chat panel */}
         <div className="chat-panel">
           <div className="chat-header">
+            <button className="chat-back-btn" onClick={() => setShowChat(false)} aria-label="Back to contacts">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <path d="M19 12H5M12 5l-7 7 7 7"/>
+              </svg>
+            </button>
             <div className="chat-avatar-wrap">
               <img src={activeContact.avatar} alt={activeContact.name} className="chat-avatar" />
               {activeContact.online && <span className="online-dot" />}

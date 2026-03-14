@@ -10,9 +10,23 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+/* Shared page-content mobile padding (applies across all pages) */
+@media (max-width: 768px) {
+  .page-content {
+    padding: 20px 16px 100px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-content {
+    padding: 16px 12px 100px !important;
+  }
 }

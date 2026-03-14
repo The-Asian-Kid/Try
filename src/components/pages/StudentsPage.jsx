@@ -44,42 +44,44 @@ export default function StudentsPage() {
       </div>
 
       <div className="students-table-card">
-        <table className="students-table">
-          <thead>
-            <tr>
-              <th>Student</th>
-              <th>Course</th>
-              <th>Progress</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map(s => (
-              <tr key={s.id}>
-                <td>
-                  <div className="student-cell">
-                    <img src={s.avatar} alt={s.name} className="student-avatar" />
-                    <span className="student-name">{s.name}</span>
-                  </div>
-                </td>
-                <td className="text-muted">{s.course}</td>
-                <td>
-                  <div className="progress-cell">
-                    <div className="mini-progress-bar">
-                      <div className="mini-fill" style={{ width: `${s.progress}%` }} />
-                    </div>
-                    <span className="prog-pct">{s.progress}%</span>
-                  </div>
-                </td>
-                <td>
-                  <span className="status-badge" style={{ background: statusColor[s.status] + '22', color: statusColor[s.status] }}>
-                    {s.status}
-                  </span>
-                </td>
+        <div className="table-scroll">
+          <table className="students-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Progress</th>
+                <th>Status</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {filtered.map(s => (
+                <tr key={s.id}>
+                  <td>
+                    <div className="student-cell">
+                      <img src={s.avatar} alt={s.name} className="student-avatar" />
+                      <span className="student-name">{s.name}</span>
+                    </div>
+                  </td>
+                  <td className="text-muted">{s.course}</td>
+                  <td>
+                    <div className="progress-cell">
+                      <div className="mini-progress-bar">
+                        <div className="mini-fill" style={{ width: `${s.progress}%` }} />
+                      </div>
+                      <span className="prog-pct">{s.progress}%</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span className="status-badge" style={{ background: statusColor[s.status] + '22', color: statusColor[s.status] }}>
+                      {s.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {filtered.length === 0 && <p className="no-results">No students found.</p>}
       </div>
     </div>
