@@ -202,6 +202,77 @@
   gap: 20px;
 }
 
+/* Connected Accounts */
+.connected-accounts {
+  padding-top: 4px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.connected-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 16px;
+}
+
+.connected-account-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.github-icon {
+  color: #24292e;
+  flex-shrink: 0;
+}
+
+.connected-account-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 3px;
+}
+
+.connected-account-status {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.connected-account-status.connected {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.connect-btn {
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+  flex-shrink: 0;
+}
+
+.connect-btn.connect {
+  background: #24292e;
+  color: #fff;
+  border: none;
+}
+
+.connect-btn.connect:hover {
+  background: #3d444d;
+  transform: translateY(-1px);
+}
+
+.connect-btn.disconnect {
+  background: #fef2f2;
+  color: #ef4444;
+  border: 1.5px solid #fecaca;
+}
+
+.connect-btn.disconnect:hover { background: #fee2e2; }
+
 .danger-zone {
   margin-top: 12px;
   padding-top: 24px;
